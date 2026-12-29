@@ -2,13 +2,17 @@
 
 **Benchmark CC-v1 · 5 questions · 50 points · 45–60 minutes**
 
-A robot arm picks up a payload. Can its joint reach the target, hold it and recover if the motor hits a torque limit?
+Can a single-joint robot arm turn 1 rad counterclockwise and hold that angle under load?
 
 ## Test rig
 
-A rigid joint has inertia $J=1$ kg·m² and viscous damping $b=1$ N·m·s/rad. Motor torque $u$ drives the joint. A positive load torque $d$ opposes it. Ignore gravity and elasticity. The encoder measures angle $q$ in radians.
+<p align="center">
+  <img src="../../assets/joint-step.gif" width="510" alt="Top view of a robot arm tracking a 1 rad target r, first under load and then unloaded. The blue arc shows the measured angle q. Arrows show motor torque u and load torque d.">
+</p>
 
-The controller uses position error $e=r-q$ and measured velocity to request torque $v$.
+The rigid joint has inertia $J=1$ kg·m² and viscous damping $b=1$ N·m·s/rad. Positive motor torque $u$ acts counterclockwise and positive load torque $d$ acts clockwise. Ignore gravity and elasticity.
+
+The target angle $r$ and encoder reading $q$ are in radians. The controller uses position error $e=r-q$ and measured angular velocity to request torque $v$.
 
 $$
 v=K_p e-K_d\dot q,\qquad K_p=25,\quad K_d=5.
